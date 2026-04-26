@@ -27,6 +27,7 @@
     color: var(--white);
     font-family: 'Barlow', sans-serif;
     overflow-x: hidden;
+    text-align: center; /* Center all inline content by default */
   }
 
   /* ── HERO ── */
@@ -63,6 +64,11 @@
     position: relative;
     z-index: 2;
     animation: fadeUp 0.9s ease both;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
   }
 
   @keyframes fadeUp {
@@ -72,9 +78,10 @@
 
   .hero-logo {
     width: min(800px, 85vw);
-    margin-bottom: 2rem;
+    margin: 0 auto 2rem;
     drop-shadow: 0 0 40px rgba(201,155,62,0.3);
     animation: fadeUp 1s ease 0.1s both;
+    display: block;
   }
 
   .hero-tagline {
@@ -83,8 +90,9 @@
     letter-spacing: 0.35em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 1rem;
+    margin: 0 auto 1rem;
     animation: fadeUp 1s ease 0.2s both;
+    max-width: 600px;
   }
 
   .hero-sub {
@@ -94,7 +102,7 @@
     color: rgba(245,240,232,0.7);
     max-width: 540px;
     line-height: 1.7;
-    margin-bottom: 2.5rem;
+    margin: 0 auto 2.5rem;
     animation: fadeUp 1s ease 0.3s both;
   }
 
@@ -103,7 +111,9 @@
     gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     animation: fadeUp 1s ease 0.4s both;
+    margin: 0 auto;
   }
 
   .btn {
@@ -159,7 +169,10 @@
   .scroll-hint svg { width: 20px; opacity: 0.5; }
 
   /* ── SECTION COMMON ── */
-  section { padding: 5rem 1.5rem; }
+  section { 
+    padding: 5rem 1.5rem; 
+    text-align: center;
+  }
 
   .section-label {
     font-family: 'Barlow Condensed', sans-serif;
@@ -167,7 +180,9 @@
     letter-spacing: 0.4em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 0.75rem;
+    margin: 0 auto 0.75rem;
+    display: block;
+    max-width: 600px;
   }
 
   .section-title {
@@ -177,7 +192,9 @@
     text-transform: uppercase;
     line-height: 1.05;
     color: var(--white);
-    margin-bottom: 1rem;
+    margin: 0 auto 1rem;
+    display: block;
+    max-width: 700px;
   }
 
   .section-subtitle {
@@ -186,13 +203,16 @@
     color: rgba(245,240,232,0.6);
     line-height: 1.7;
     max-width: 520px;
+    margin: 0 auto;
+    display: block;
   }
 
   .divider {
     width: 48px;
     height: 3px;
     background: var(--gold);
-    margin: 1.5rem 0;
+    margin: 1.5rem auto;
+    display: block;
   }
 
   /* ── SERVICES ── */
@@ -200,10 +220,6 @@
     background: var(--dark);
     text-align: center;
   }
-
-  .services .section-title, .services .section-label { text-align: center; }
-  .services .divider { margin: 1.5rem auto; }
-  .services .section-subtitle { margin: 0 auto 3rem; }
 
   .services-grid {
     display: grid;
@@ -213,6 +229,7 @@
     margin: 0 auto;
     background: rgba(201,155,62,0.15);
     border: 1px solid rgba(201,155,62,0.15);
+    justify-items: center;
   }
 
   .service-card {
@@ -220,6 +237,12 @@
     padding: 2.5rem 1.75rem;
     transition: background 0.25s;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 280px;
   }
 
   .service-card:hover { background: var(--mid); }
@@ -244,14 +267,18 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    margin-bottom: 0.6rem;
+    margin: 0 auto 0.6rem;
     color: var(--white);
+    display: block;
+    max-width: 200px;
   }
 
   .service-card p {
     font-size: 0.9rem;
     color: rgba(245,240,232,0.55);
     line-height: 1.6;
+    margin: 0 auto;
+    max-width: 220px;
   }
 
   /* ── ABOUT ── */
@@ -263,17 +290,22 @@
     gap: 5rem;
     align-items: center;
     padding: 5rem 2rem;
+    text-align: center;
   }
 
   .about-img {
     position: relative;
+    display: flex;
+    justify-content: center;
   }
 
   .about-img img {
     width: 100%;
+    max-width: 450px;
     border-radius: var(--radius);
     display: block;
     filter: brightness(0.85) contrast(1.05);
+    margin: 0 auto;
   }
 
   .about-img::before {
@@ -300,6 +332,9 @@
 
   .about-text {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .about-text .divider {
@@ -308,16 +343,22 @@
 
   .about-text .section-subtitle {
     margin: 0 auto;
+    text-align: center;
   }
 
   .about-stats {
     display: flex;
     gap: 2rem;
-    margin-top: 2.5rem;
+    margin: 2.5rem auto 0;
     justify-content: center;
+    flex-wrap: wrap;
   }
 
-  .stat { }
+  .stat { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
   .stat-number {
     font-family: 'Oswald', sans-serif;
@@ -384,7 +425,8 @@
     border: 1px solid rgba(201,155,62,0.18);
     border-radius: var(--radius);
     overflow: hidden;
-    margin-top: 3rem;
+    margin: 3rem auto 0;
+    max-width: 700px;
   }
 
   .cal-header {
@@ -393,7 +435,9 @@
     padding: 1.25rem 1.5rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
 
   .cal-month {
@@ -403,6 +447,12 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--white);
+  }
+
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .cal-nav button {
@@ -415,7 +465,6 @@
     cursor: pointer;
     font-size: 1rem;
     transition: all 0.15s;
-    margin-left: 0.5rem;
   }
 
   .cal-nav button:hover { background: var(--gold); color: var(--darker); }
@@ -428,7 +477,8 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
-    margin-bottom: 0.5rem;
+    margin: 0 auto 0.5rem;
+    max-width: 500px;
   }
 
   .cal-day-name {
@@ -445,6 +495,9 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
   }
 
   .cal-cell {
@@ -491,6 +544,7 @@
     border-top: 1px solid rgba(201,155,62,0.12);
     padding: 1.5rem;
     display: none;
+    text-align: center;
   }
 
   .time-slots.visible { display: block; }
@@ -501,13 +555,18 @@
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 1rem;
+    margin: 0 auto 1rem;
+    display: block;
+    max-width: 500px;
   }
 
   .slots-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: 0.5rem;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
   }
 
   .slot {
@@ -532,6 +591,7 @@
     border-top: 1px solid rgba(201,155,62,0.12);
     padding: 1.5rem;
     display: none;
+    text-align: center;
   }
 
   .booking-form.visible { display: block; }
@@ -541,25 +601,32 @@
     border: 1px solid rgba(201,155,62,0.18);
     border-radius: var(--radius);
     padding: 1rem 1.25rem;
-    margin-bottom: 1.5rem;
+    margin: 0 auto 1.5rem;
     font-size: 0.9rem;
     color: var(--gold);
     font-family: 'Barlow Condensed', sans-serif;
     letter-spacing: 0.05em;
+    display: inline-block;
+    max-width: 500px;
+    width: 100%;
   }
 
   .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin: 0 auto 1rem;
+    max-width: 500px;
+    width: 100%;
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
-    margin-bottom: 1rem;
+    margin: 0 auto 1rem;
+    width: 100%;
+    max-width: 100%;
   }
 
   .form-group.full { grid-column: 1 / -1; }
@@ -570,6 +637,8 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--text-muted);
+    text-align: center;
+    display: block;
   }
 
   input, select, textarea {
@@ -583,6 +652,8 @@
     outline: none;
     transition: border-color 0.15s;
     width: 100%;
+    max-width: 100%;
+    text-align: center;
   }
 
   input:focus, select:focus, textarea:focus {
@@ -594,8 +665,10 @@
   textarea { resize: vertical; min-height: 90px; }
 
   .submit-btn {
-    width: 100%;
-    padding: 1rem;
+    width: auto;
+    min-width: 280px;
+    max-width: 100%;
+    padding: 1rem 2rem;
     background: var(--gold);
     color: var(--darker);
     font-family: 'Oswald', sans-serif;
@@ -607,7 +680,8 @@
     border-radius: var(--radius);
     cursor: pointer;
     transition: all 0.2s;
-    margin-top: 0.5rem;
+    margin: 0.5rem auto 0;
+    display: block;
   }
 
   .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,155,62,0.4); }
@@ -617,6 +691,8 @@
     display: none;
     text-align: center;
     padding: 3rem 2rem;
+    max-width: 500px;
+    margin: 0 auto;
   }
 
   .success-msg.visible { display: block; }
@@ -638,10 +714,17 @@
     font-family: 'Oswald', sans-serif;
     font-size: 1.8rem;
     text-transform: uppercase;
-    margin-bottom: 0.75rem;
+    margin: 0 auto 0.75rem;
+    display: block;
   }
 
-  .success-msg p { color: rgba(245,240,232,0.6); font-size: 0.95rem; }
+  .success-msg p { 
+    color: rgba(245,240,232,0.6); 
+    font-size: 0.95rem; 
+    margin: 0 auto;
+    display: block;
+    max-width: 400px;
+  }
 
   /* ── CONTACT ── */
   .contact-strip {
@@ -657,7 +740,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 2.5rem;
-    margin-top: 2.5rem;
+    margin: 2.5rem auto 0;
   }
 
   .contact-item {
@@ -695,12 +778,20 @@
     border-top: 1px solid rgba(255,255,255,0.05);
   }
 
-  .footer-logo { width: 160px; margin: 0 auto 1rem; opacity: 0.7; }
+  .footer-logo { 
+    width: 160px; 
+    margin: 0 auto 1rem; 
+    opacity: 0.7; 
+    display: block;
+  }
 
   footer p {
     font-size: 0.8rem;
     color: var(--text-muted);
     line-height: 1.7;
+    margin: 0 auto;
+    display: block;
+    max-width: 500px;
   }
 
   footer a { color: var(--gold); text-decoration: none; }
@@ -712,11 +803,13 @@
     z-index: 100;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 1rem 2rem;
     background: rgba(17,17,17,0.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(201,155,62,0.12);
+    gap: 2rem;
+    flex-wrap: wrap;
   }
 
   .nav-logo { height: 42px; }
@@ -725,6 +818,8 @@
     display: flex;
     gap: 2rem;
     list-style: none;
+    align-items: center;
+    justify-content: center;
   }
 
   .nav-links a {
@@ -761,7 +856,9 @@
     .about-img::before, .about-img::after { display: none; }
     .form-row { grid-template-columns: 1fr; }
     .nav-links { display: none; }
-    nav { padding: 0.75rem 1.25rem; }
+    nav { padding: 0.75rem 1.25rem; justify-content: space-between; }
+    .nav-logo { margin-right: auto; }
+    .nav-cta { margin-left: auto; }
   }
 </style>
 </head>
@@ -865,10 +962,10 @@
       <img src="owner.webp" alt="Blevins Land Management Truck">
     </div>
     <div class="about-text">
-      <div class="section-label" style="text-align:center;">About Us</div>
-      <h2 class="section-title" style="text-align:center;">Southern Indiana's Land Pros</h2>
-      <div class="divider" style="margin:1.5rem auto;"></div>
-      <p class="section-subtitle" style="margin:0 auto; text-align:center;">Blevins Land Management is a locally owned and operated business serving Bedford, Mitchell, Brownstown, Paoli, Bloomington, Orleans, and the surrounding Southern Indiana region. We take pride in reliable, professional service — every time.</p>
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Southern Indiana's Land Pros</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Blevins Land Management is a locally owned and operated business serving Bedford, Mitchell, Brownstown, Paoli, Bloomington, Orleans, and the surrounding Southern Indiana region. We take pride in reliable, professional service — every time.</p>
       <div class="about-stats">
         <div class="stat">
           <div class="stat-number">6+</div>
@@ -891,8 +988,8 @@
 <section class="area" id="area">
   <div class="section-label">Where We Work</div>
   <h2 class="section-title">Service Area</h2>
-  <div class="divider" style="margin: 1.5rem auto;"></div>
-  <p class="section-subtitle" style="margin: 0 auto;">Proudly serving Southern Indiana and the surrounding region.</p>
+  <div class="divider"></div>
+  <p class="section-subtitle">Proudly serving Southern Indiana and the surrounding region.</p>
   <div class="area-cities">
     <div class="city-tag">Bedford, IN</div>
     <div class="city-tag">Mitchell, IN</div>
@@ -906,10 +1003,10 @@
 <!-- SCHEDULE -->
 <section id="schedule">
   <div class="schedule-section">
-    <div class="section-label" style="text-align:center;">Book Online</div>
-    <h2 class="section-title" style="text-align:center;">Schedule an Appointment</h2>
-    <div class="divider" style="margin:1.5rem auto;"></div>
-    <p class="section-subtitle" style="margin:0 auto; text-align:center;">Pick a date and time below and we'll confirm your appointment by phone or email within 24 hours.</p>
+    <div class="section-label">Book Online</div>
+    <h2 class="section-title">Schedule an Appointment</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Pick a date and time below and we'll confirm your appointment by phone or email within 24 hours.</p>
 
     <div class="calendar-wrapper">
       <!-- Calendar header -->
@@ -964,7 +1061,7 @@
             <input type="email" id="email" placeholder="you@email.com">
           </div>
         </div>
-        <div class="form-group">
+        <div class="form-group full">
           <label>Service Needed</label>
           <select id="service">
             <option value="">Select a service…</option>
@@ -976,7 +1073,7 @@
             <option>Other</option>
           </select>
         </div>
-        <div class="form-group">
+        <div class="form-group full">
           <label>Property Address / Details</label>
           <textarea id="details" placeholder="Address of the property and any details about the job…"></textarea>
         </div>
@@ -998,7 +1095,7 @@
 <section class="contact-strip" id="contact">
   <div class="section-label">Get In Touch</div>
   <h2 class="section-title">Contact Us</h2>
-  <div class="divider" style="margin: 1.5rem auto;"></div>
+  <div class="divider"></div>
   <div class="contact-info">
     <div class="contact-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
