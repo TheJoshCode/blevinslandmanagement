@@ -27,7 +27,7 @@
     color: var(--white);
     font-family: 'Barlow', sans-serif;
     overflow-x: hidden;
-    text-align: center; /* Center all inline content by default */
+    text-align: center;
   }
 
   /* ── HERO ── */
@@ -40,7 +40,8 @@
     align-items: center;
     text-align: center;
     overflow: hidden;
-    padding: 2rem;
+    /* FIX: extra bottom padding so the absolute scroll hint doesn't overlap buttons */
+    padding: 2rem 2rem 6rem;
   }
 
   .hero-bg {
@@ -79,7 +80,8 @@
   .hero-logo {
     width: min(800px, 85vw);
     margin: 0 auto 2rem;
-    drop-shadow: 0 0 40px rgba(201,155,62,0.3);
+    /* FIX: was `drop-shadow` (invalid), corrected to filter: drop-shadow() */
+    filter: drop-shadow(0 0 40px rgba(201,155,62,0.3));
     animation: fadeUp 1s ease 0.1s both;
     display: block;
   }
@@ -169,8 +171,8 @@
   .scroll-hint svg { width: 20px; opacity: 0.5; }
 
   /* ── SECTION COMMON ── */
-  section { 
-    padding: 5rem 1.5rem; 
+  section {
+    padding: 5rem 1.5rem;
     text-align: center;
   }
 
@@ -242,7 +244,7 @@
     align-items: center;
     text-align: center;
     width: 100%;
-    max-width: 280px;
+    /* FIX: removed max-width: 280px which was cutting cards short in wide grids */
   }
 
   .service-card:hover { background: var(--mid); }
@@ -257,6 +259,7 @@
     border: 1.5px solid var(--gold);
     border-radius: 50%;
     color: var(--gold);
+    flex-shrink: 0;
   }
 
   .service-icon svg { width: 24px; }
@@ -270,7 +273,7 @@
     margin: 0 auto 0.6rem;
     color: var(--white);
     display: block;
-    max-width: 200px;
+    /* FIX: removed max-width that was narrower than the card padding allowed */
   }
 
   .service-card p {
@@ -278,10 +281,14 @@
     color: rgba(245,240,232,0.55);
     line-height: 1.6;
     margin: 0 auto;
-    max-width: 220px;
   }
 
   /* ── ABOUT ── */
+  /* FIX: moved about styles into a wrapping section for correct background/padding behavior */
+  .about-section {
+    padding: 5rem 2rem;
+  }
+
   .about {
     max-width: 1100px;
     margin: 0 auto;
@@ -289,7 +296,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
     align-items: center;
-    padding: 5rem 2rem;
     text-align: center;
   }
 
@@ -354,7 +360,7 @@
     flex-wrap: wrap;
   }
 
-  .stat { 
+  .stat {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -471,14 +477,19 @@
 
   .cal-grid {
     padding: 1.25rem 1.5rem;
+    /* FIX: center the inner grids within cal-grid */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .cal-days-header {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
-    margin: 0 auto 0.5rem;
+    width: 100%;
     max-width: 500px;
+    margin: 0 auto 0.5rem;
   }
 
   .cal-day-name {
@@ -495,7 +506,7 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
-    justify-content: center;
+    width: 100%;
     max-width: 500px;
     margin: 0 auto;
   }
@@ -523,7 +534,6 @@
   }
 
   .cal-cell.empty { pointer-events: none; }
-
   .cal-cell.past { color: rgba(245,240,232,0.2); pointer-events: none; }
 
   .cal-cell.today {
@@ -606,8 +616,15 @@
     color: var(--gold);
     font-family: 'Barlow Condensed', sans-serif;
     letter-spacing: 0.05em;
-    display: inline-block;
+    display: block;
     max-width: 500px;
+    width: 100%;
+  }
+
+  /* FIX: form layout container to constrain and center form rows */
+  .form-body {
+    max-width: 500px;
+    margin: 0 auto;
     width: 100%;
   }
 
@@ -615,8 +632,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    margin: 0 auto 1rem;
-    max-width: 500px;
+    margin-bottom: 1rem;
     width: 100%;
   }
 
@@ -624,12 +640,15 @@
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
-    margin: 0 auto 1rem;
     width: 100%;
-    max-width: 100%;
+    text-align: left;
   }
 
-  .form-group.full { grid-column: 1 / -1; }
+  /* FIX: .form-group.full now works because it's inside .form-body (a normal block),
+     not a grid — so we just make it span the full width naturally */
+  .form-group.full {
+    margin-bottom: 1rem;
+  }
 
   label {
     font-family: 'Barlow Condensed', sans-serif;
@@ -637,8 +656,8 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--text-muted);
-    text-align: center;
     display: block;
+    text-align: left;
   }
 
   input, select, textarea {
@@ -652,8 +671,8 @@
     outline: none;
     transition: border-color 0.15s;
     width: 100%;
-    max-width: 100%;
-    text-align: center;
+    /* FIX: removed text-align: center from inputs — left-aligned text is far more readable */
+    text-align: left;
   }
 
   input:focus, select:focus, textarea:focus {
@@ -665,9 +684,8 @@
   textarea { resize: vertical; min-height: 90px; }
 
   .submit-btn {
-    width: auto;
-    min-width: 280px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 500px;
     padding: 1rem 2rem;
     background: var(--gold);
     color: var(--darker);
@@ -680,7 +698,8 @@
     border-radius: var(--radius);
     cursor: pointer;
     transition: all 0.2s;
-    margin: 0.5rem auto 0;
+    /* FIX: margin-top for spacing, centered by parent flex/block flow */
+    margin-top: 0.5rem;
     display: block;
   }
 
@@ -718,9 +737,9 @@
     display: block;
   }
 
-  .success-msg p { 
-    color: rgba(245,240,232,0.6); 
-    font-size: 0.95rem; 
+  .success-msg p {
+    color: rgba(245,240,232,0.6);
+    font-size: 0.95rem;
     margin: 0 auto;
     display: block;
     max-width: 400px;
@@ -778,10 +797,10 @@
     border-top: 1px solid rgba(255,255,255,0.05);
   }
 
-  .footer-logo { 
-    width: 160px; 
-    margin: 0 auto 1rem; 
-    opacity: 0.7; 
+  .footer-logo {
+    width: 160px;
+    margin: 0 auto 1rem;
+    opacity: 0.7;
     display: block;
   }
 
@@ -856,9 +875,15 @@
     .about-img::before, .about-img::after { display: none; }
     .form-row { grid-template-columns: 1fr; }
     .nav-links { display: none; }
-    nav { padding: 0.75rem 1.25rem; justify-content: space-between; }
-    .nav-logo { margin-right: auto; }
-    .nav-cta { margin-left: auto; }
+    /* FIX: mobile nav — use space-between so logo and CTA sit on opposite ends cleanly */
+    nav {
+      padding: 0.75rem 1.25rem;
+      justify-content: space-between;
+      gap: 0;
+    }
+    /* No conflicting margin: auto on both — just let space-between do the work */
+    .nav-logo { margin-right: 0; }
+    .nav-cta { margin-left: 0; }
   }
 </style>
 </head>
@@ -881,7 +906,7 @@
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <img src="blevinslandlogoremaketextonly_transp.webp" alt="Blevins Land Management" class="hero-logo">
+    <img src="blevinslandtextonlytrimmed.webp" alt="Blevins Land Management" class="hero-logo">
     <p class="hero-tagline">Bedford, IN &amp; Surrounding Areas</p>
     <p class="hero-sub">Full-service land management for Southern Indiana. From lot clearing to junk removal — we handle the heavy lifting.</p>
     <div class="cta-row">
@@ -900,7 +925,7 @@
   <div class="section-label">What We Do</div>
   <h2 class="section-title">Our Services</h2>
   <div class="divider"></div>
-  <p class="section-subtitle">Professional land management services across Southern Indiana. No job too big or too small.</p>
+  <p class="section-subtitle" style="margin-bottom: 3rem;">Professional land management services across Southern Indiana. No job too big or too small.</p>
 
   <div class="services-grid">
 
@@ -932,7 +957,7 @@
       <div class="service-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
       </div>
-      <h3>Hauling & Junk Removal</h3>
+      <h3>Hauling &amp; Junk Removal</h3>
       <p>We haul it away — debris, scrap, old equipment, and unwanted material. You name it.</p>
     </div>
 
@@ -956,7 +981,8 @@
 </section>
 
 <!-- ABOUT -->
-<div id="about">
+<!-- FIX: was a bare <div id="about"> with no section padding/bg — now a proper section element -->
+<section id="about" class="about-section">
   <div class="about">
     <div class="about-img">
       <img src="owner.webp" alt="Blevins Land Management Truck">
@@ -973,7 +999,7 @@
         </div>
         <div class="stat">
           <div class="stat-number">100%</div>
-          <div class="stat-label">Local & Insured</div>
+          <div class="stat-label">Local &amp; Insured</div>
         </div>
         <div class="stat">
           <div class="stat-number">Free</div>
@@ -982,7 +1008,7 @@
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- SERVICE AREA -->
 <section class="area" id="area">
@@ -1041,43 +1067,47 @@
       <!-- Booking form -->
       <div class="booking-form" id="bookingForm">
         <div class="booking-summary" id="bookingSummary"></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>First Name</label>
-            <input type="text" id="fname" placeholder="John" required>
+        <!-- FIX: wrapped all form fields in .form-body to constrain width and align properly -->
+        <div class="form-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Smith" required>
+            </div>
           </div>
-          <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" id="lname" placeholder="Smith" required>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="(812) 555-0100" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@email.com">
+            </div>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Phone Number</label>
-            <input type="tel" id="phone" placeholder="(812) 555-0100" required>
+          <!-- FIX: full-width fields now sit outside form-row, inside form-body — they fill naturally -->
+          <div class="form-group full">
+            <label for="service">Service Needed</label>
+            <select id="service">
+              <option value="">Select a service…</option>
+              <option>Lot Clearing</option>
+              <option>Brush Removal</option>
+              <option>Property Cleanup</option>
+              <option>Hauling / Junk Removal</option>
+              <option>Free Estimate</option>
+              <option>Other</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" id="email" placeholder="you@email.com">
+          <div class="form-group full">
+            <label for="details">Property Address / Details</label>
+            <textarea id="details" placeholder="Address of the property and any details about the job…"></textarea>
           </div>
+          <button class="submit-btn" id="submitBtn">Confirm Appointment Request</button>
         </div>
-        <div class="form-group full">
-          <label>Service Needed</label>
-          <select id="service">
-            <option value="">Select a service…</option>
-            <option>Lot Clearing</option>
-            <option>Brush Removal</option>
-            <option>Property Cleanup</option>
-            <option>Hauling / Junk Removal</option>
-            <option>Free Estimate</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label>Property Address / Details</label>
-          <textarea id="details" placeholder="Address of the property and any details about the job…"></textarea>
-        </div>
-        <button class="submit-btn" id="submitBtn">Confirm Appointment Request</button>
       </div>
 
       <!-- Success -->
@@ -1118,7 +1148,7 @@
 <!-- FOOTER -->
 <footer>
   <img src="blevinslandlogoremaketextonly_transp.webp" alt="Blevins Land Management" class="footer-logo">
-  <p>&copy; 2026 Blevins Land Management &nbsp;·&nbsp; Bedford, IN &nbsp;·&nbsp; <a href="tel:8125837870">(812) 583-7870</a></p>
+  <p>&copy; 2026 Blevins Land Management &nbsp;&middot;&nbsp; Bedford, IN &nbsp;&middot;&nbsp; <a href="tel:8125837870">(812) 583-7870</a></p>
   <p style="margin-top:0.4rem;">Reliable. Professional. Efficient.</p>
 </footer>
 
